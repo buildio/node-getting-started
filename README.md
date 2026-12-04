@@ -5,7 +5,7 @@ A barebones Node.js app using [Express](https://expressjs.com/) and EJS template
 Use it as a starting point for your own app, or as a sandbox to learn the Build deployment workflow: buildpacks, Procfiles, config vars, and automatic deploys.
 
 <a href="https://app.build.io/deploy?template=buildio/node-getting-started">
-  <img src="https://app.build.io/deploy-to-build-button.svg" alt="Deploy" width="150px">
+  <img src="https://build.io/deploy-to-build-button.svg" alt="Deploy" width="150px">
 </a>
 
 ## What's inside
@@ -22,12 +22,12 @@ Use it as a starting point for your own app, or as a sandbox to learn the Build 
 
 ## Run it locally
 
-You'll need Node.js 22 or later.
+Install Node.js 24 and [fork this repository](https://github.com/buildio/node-getting-started/fork) to your GitHub account. Replace `YOUR-ACCOUNT` with your GitHub username or organization.
 
 ```sh
-git clone https://github.com/<your-org>/node-getting-started.git
+git clone https://github.com/YOUR-ACCOUNT/node-getting-started.git
 cd node-getting-started
-npm install
+npm ci
 cp .env.example .env
 npm run dev
 ```
@@ -36,28 +36,18 @@ Open [http://localhost:3000](http://localhost:3000). The `dev` script restarts t
 
 ## Deploy to Build
 
-Build deploys directly from GitHub, so first push this repository to your account:
-
-```sh
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/<you>/node-getting-started.git
-git push -u origin main
-```
-
-Then, in the [Build dashboard](https://build.io):
+To deploy the fork you cloned, open the [Build dashboard](https://app.build.io).
 
 1. **Create an app** — click **New + → New App**, give it a name, and pick a region.
 2. **Check the stack** — in **Settings**, the default stack with the Node.js buildpack auto-detected from `package.json` works out of the box. (Optionally add `https://github.com/heroku/heroku-buildpack-nodejs` explicitly.)
-3. **Connect GitHub** — in **Deploy → Connection**, select your organisation and connect this repository.
+3. **Connect GitHub** — in **Deploy → Connection**, select your GitHub account and connect your fork.
 4. **Deploy** — in **Deploy → Manual Deploy**, choose `main` and click **Deploy Branch**. Watch the build run, then click **Go** on the Overview tab to open your live app.
 
 For continuous deployment, enable **Automatic Deploys** on the Deploy tab — every push to `main` then triggers a new build.
 
 ## Play with config vars
 
-The landing page greeting is read from the `GREETING` environment variable. Change it with the [Build CLI](https://build.io/docs/guides/cli) — no redeploy needed:
+The landing page greeting is read from the `GREETING` environment variable. Change it with the [Build CLI](https://docs.build.io/guides/cli/) — no redeploy needed:
 
 ```sh
 brew install buildio/cli/bld
@@ -65,17 +55,18 @@ bld login
 bld config:set GREETING="こんにちは, Build!" -a <your-app>
 ```
 
-Refresh the page or hit the API:
+Refresh the page or copy the **Web URL** from `bld apps:info -a <your-app>` and use it below.
 
 ```sh
-curl https://<your-app>.build.io/api/greeting
+APP_URL='paste-your-web-url-here'
+curl "${APP_URL%/}/api/greeting"
 ```
 
 ## How it works
 
 - **Procfile** — declares the web process: `web: npm start`. Build's router sends HTTP traffic only to `web` processes.
 - **`$PORT`** — Build injects the port at runtime; `server.js` reads `process.env.PORT`. Never hardcode a port.
-- **Config vars** — settings live in the environment, not in code (twelve-factor style). Locally, `dotenv` loads them from `.env`, which stays out of git.
+- **Config vars** — Build supplies configuration through the environment. Both `npm start` and `npm run dev` use Node’s built-in support for loading an optional local `.env` file. Shell variables take precedence.
 
 ## Optional: deploy as a container
 
@@ -88,6 +79,12 @@ Prefer Docker? A `Dockerfile` is included. In **Settings → Stack**, select `do
 | `/` | Landing page with runtime info |
 | `/api/status` | JSON health/uptime endpoint |
 | `/api/greeting` | Returns the `GREETING` config var |
+
+## Tests
+
+```sh
+npm test
+```
 
 ## Next steps
 

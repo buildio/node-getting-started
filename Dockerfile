@@ -1,6 +1,6 @@
 # Optional: only used when the app's stack is set to "dockerfile" in
 # Settings. The default buildpack stack needs no Dockerfile at all.
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 

@@ -23,7 +23,7 @@
       <table>
         <tr><th>Node version</th><td><%= env.nodeVersion %></td></tr>
         <tr><th>Listening on port</th><td><%= env.port %></td></tr>
-        <tr><th>Deployed at</th><td><%= env.deployedAt %></td></tr>
+        <tr><th>Process started at</th><td><%= env.startedAt %></td></tr>
         <tr><th>Uptime</th><td><%= env.uptime %>s</td></tr>
       </table>
       <p class="hint">
@@ -39,8 +39,8 @@
         Change it without redeploying:
       </p>
       <pre><code>bld config:set GREETING="こんにちは, Build!" -a &lt;your-app&gt;</code></pre>
-      <p>Then refresh this page, or hit the API:</p>
-      <pre><code>curl https://&lt;your-app&gt;.build.io/api/greeting</code></pre>
+      <p>Refresh this page or check the <a href="/api/greeting">greeting endpoint</a> with curl:</p>
+      <pre><code id="greeting-curl">curl "$APP_URL/api/greeting"</code></pre>
       <p class="hint" id="api-result">Fetching <code>/api/status</code>…</p>
     </section>
 
@@ -61,6 +61,8 @@
   </main>
 
   <script>
+    document.getElementById('greeting-curl').textContent = `curl "${window.location.origin}/api/greeting"`;
+
     fetch('/api/status')
       .then(r => r.json())
       .then(d => {

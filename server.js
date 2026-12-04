@@ -1,5 +1,3 @@
-require('dotenv').config();
-
 const express = require('express');
 const path = require('path');
 
@@ -23,7 +21,7 @@ app.get('/', (req, res) => {
   res.render('index', {
     greeting: process.env.GREETING || 'Hello from Build!',
     env: {
-      deployedAt: startedAt.toISOString(),
+      startedAt: startedAt.toISOString(),
       nodeVersion: process.version,
       port: PORT,
       uptime: Math.floor(process.uptime()),
@@ -59,6 +57,10 @@ app.get('/api/greeting', (req, res) => {
 //   res.send('This page was added by <yourname>!');
 // });
 
-app.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`);
+  });
+}
+
+module.exports = { app };

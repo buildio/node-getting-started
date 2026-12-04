@@ -2,7 +2,7 @@
   "name": "node-getting-started",
   "description": "A barebones Node.js/Express app ready to deploy to Build (build.io).",
   "keywords": ["node", "express", "getting-started"],
-  "repository": "https://github.com/build/node-getting-started",
+  "repository": "https://github.com/buildio/node-getting-started",
   "success_url": "/",
   "buildpacks": [
     { "url": "heroku/nodejs" }

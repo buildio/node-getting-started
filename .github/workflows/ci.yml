@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Start the server and request it
+        run: |
+          PORT=3000 npm start &
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 \
+            --max-time 2 --retry-max-time 20 http://127.0.0.1:3000/api/status
+          test "$(curl -fsS http://127.0.0.1:3000/api/greeting)" = '{"greeting":"Hello from Build!"}'

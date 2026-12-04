@@ -4,16 +4,16 @@
   "description": "A sample Node.js app for deploying to Build (build.io)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test test/*.test.js"
   },
   "engines": {
-    "node": ">=22.x"
+    "node": ">=24"
   },
   "dependencies": {
-    "dotenv": "^16.4.5",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2"
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
   },
   "license": "MIT"
 }
